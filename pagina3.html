@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* corações subindo */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: #ff1744;
+  font-size: 14px;
+  opacity: 0.6;
+  animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+#box {
+  max-width: 600px;
+  padding: 20px;
+  z-index: 2;
+}
+
+h1 {
+  color: #ff1744;
+  text-shadow: 0 0 15px #ff1744;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+
+  <h1>Kkkkkkkk 💖</h1>
+
+  <p>
+    isso fica pra uma próxima surpresa.<br><br>
+    eu te amo, amor.
+  </p>
+
+  <br><br>
+
+  <p style="font-style: italic; opacity: 0.9;">
+    você é como o universo pra mim...<br>
+    infinito, cheio de coisas que eu ainda não descobri,<br>
+    mas mesmo assim, o único lugar onde eu quero ficar.<br><br>
+
+    você tem constelações no olhar,<br>
+    e eu me perco nelas como se fosse a primeira vez todos os dias.<br><br>
+
+    se o universo tivesse forma de amor,<br>
+    com certeza teria o seu nome.
+  </p>
+
+</div>
+
+<script>
+
+function criarCoracao(){
+
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "❤";
+
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.fontSize = (10 + Math.random() * 10) + "px";
+  h.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 6000);
+}
+
+setInterval(criarCoracao, 300);
+
+</script>
+
+</body>
+</html>
