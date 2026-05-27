@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+}
+
+#box {
+  max-width: 600px;
+  padding: 20px;
+}
+
+h1 {
+  color: #ff1744;
+  text-shadow: 0 0 15px #ff1744;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #ff1744;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff1744;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.card {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #ff1744;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255,23,68,0.4);
+  animation: aparecer 1s ease forwards;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+
+  <h1>Tem algumas coisas que eu preciso te contar 💖</h1>
+
+  <button id="mainButton" onclick="mostrar()">
+    apertar aqui pra saber 💌
+  </button>
+
+  <div class="card" id="c1">
+    Você é minha música favorita 🎶
+  </div>
+
+  <div class="card" id="c2">
+    Eu talvez poderia listar 100 coisas que amo em você… 💭
+  </div>
+
+  <div class="card" id="c3">
+    Eu amo seu sorriso 💖
+  </div>
+
+  <div class="card" id="c4">
+    Eu amo acordar e já ver uma mensagem sua 💌
+  </div>
+
+  <div class="card" id="c5">
+    Quer saber as 100 coisas? 👀
+    <br>
+
+    <button onclick="window.location.href='pagina3.html'">
+      quero 💖
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+function mostrar() {
+
+  document.getElementById("mainButton").style.display = "none";
+
+  let i = 1;
+
+  const intervalo = setInterval(() => {
+
+    const el = document.getElementById("c" + i);
+
+    if (el) {
+      el.style.display = "block";
+      i++;
+    } else {
+      clearInterval(intervalo);
+    }
+
+  }, 1200);
+}
+
+</script>
+
+</body>
+</html>
